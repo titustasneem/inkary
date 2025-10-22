@@ -1,0 +1,8 @@
+{
+  "name": "storyhub-platform",
+  "version": "1.0.0",
+  "scripts": {
+    "setup:web": "cd frontend/web && npm install",
+    "dev:web": "cd frontend/web && npm start"
+  }
+}
