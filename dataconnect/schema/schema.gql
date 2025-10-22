@@ -1,0 +1,69 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  bio: String
+  profilePictureUrl: String
+}
+
+type Story @table {
+  title: String!
+  genre: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  isPublished: Boolean!
+  summary: String
+  coverImageUrl: String
+  author: User
+}
+
+type Chapter @table {
+  title: String!
+  content: String!
+  chapterNumber: Int!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  isPublished: Boolean!
+  story: Story
+}
+
+type Character @table {
+  name: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  description: String
+  imageUrl: String
+  story: Story
+}
+
+type Comment @table {
+  content: String!
+  createdAt: Timestamp!
+  author: User
+  chapter: Chapter
+}
+
+type WorldItem @table {
+  name: String!
+  type: String!
+  description: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  story: Story
+}
+
+type Follow @table(key: ["follower", "followedUser"]) {
+  follower: User!
+  followedUser: User!
+}
+
+type StoryLike @table(key: ["user", "story"]) {
+  user: User!
+  story: Story!
+}
+
+type ChapterLike @table(key: ["user", "chapter"]) {
+  user: User!
+  chapter: Chapter!
+}

@@ -1,0 +1,40 @@
+mutation CreateNewStory($title: String!, $genre: String!, $summary: String, $coverImageUrl: String) @auth(level: USER) {
+  story_insert(data: {
+    title: $title,
+    genre: $genre,
+    summary: $summary,
+    coverImageUrl: $coverImageUrl,
+    authorId_expr: "auth.uid",
+    isPublished: false,
+  })
+}
+
+query GetStoriesByGenre($genre: String!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  stories(where: {genre: {eq: $genre}, isPublished: {eq: true}}) {
+    id
+    title
+    summary
+    coverImageUrl
+    author {
+      id
+      displayName
+    }
+  }
+}
+
+mutation LikeChapter($chapterId: UUID!) @auth(level: USER) {
+  chapterLike_insert(data: {
+    chapterId: $chapterId,
+    userId_expr: "auth.uid"
+  })
+}
+
+query GetChaptersForStory($storyId: UUID!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  chapters(where: {storyId: {eq: $storyId}, isPublished: {eq: true}}) {
+    id
+    chapterNumber
+    title
+    content
+    createdAt
+  }
+}

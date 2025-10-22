@@ -1,0 +1,54 @@
+mutation CreateDemoData @transaction @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "demouser1",
+      email: "demouser1@example.com",
+      createdAt: "2024-04-04T00:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      username: "demouser2",
+      email: "demouser2@example.com",
+      createdAt: "2024-04-04T00:00:00Z"
+    }
+  ])
+  story_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      authorId: "550e8400-e29b-41d4-a716-446655440000",
+      title: "Demo Story 1",
+      genre: "fantasy",
+      isPublished: true,
+      createdAt: "2024-04-04T00:00:00Z"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      authorId: "550e8400-e29b-41d4-a716-446655440001",
+      title: "Demo Story 2",
+      genre: "sci-fi",
+      isPublished: false,
+      createdAt: "2024-04-04T00:00:00Z"
+    }
+  ])
+  chapter_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      storyId: "650e8400-e29b-41d4-a716-446655440000",
+      chapterNumber: 1,
+      title: "Chapter 1",
+      content: "Example content",
+      isPublished: true,
+      createdAt: "2024-04-04T00:00:00Z"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440001",
+      storyId: "650e8400-e29b-41d4-a716-446655440001",
+      chapterNumber: 1,
+      title: "Chapter 1",
+      content: "Example content",
+      isPublished: false,
+      createdAt: "2024-04-04T00:00:00Z"
+    }
+  ])
+}
